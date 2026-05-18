@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>株式会社エマ・システム｜SES人材台帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans JP',sans-serif;background:#f7f8fa;color:#1a1a2e;min-height:100vh;}
+:root{
+  --bg:#f7f8fa;--surface:#ffffff;--border:#e8eaed;--border2:#d0d4da;
+  --text:#1a1a2e;--text2:#6b7280;--text3:#9ca3af;
+  --blue:#2563eb;--blue-bg:#eff6ff;--blue-text:#1d4ed8;
+  --green:#059669;--green-bg:#ecfdf5;--green-text:#065f46;
+  --amber:#d97706;--amber-bg:#fffbeb;--amber-text:#92400e;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;--purple-text:#5b21b6;
+  --gray-bg:#f3f4f6;--gray-text:#374151;
+  --red:#dc2626;--red-bg:#fef2f2;--red-text:#991b1b;
+  --radius:12px;--radius-sm:8px;--radius-xs:6px;
+}
+input,select,textarea{
+  font-family:'Noto Sans JP',sans-serif;font-size:14px;
+  border:1px solid var(--border2);border-radius:var(--radius-xs);
+  padding:8px 12px;outline:none;background:var(--surface);color:var(--text);
+  transition:border-color .15s;width:100%;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);}
+button{
+  font-family:'Noto Sans JP',sans-serif;font-size:13px;font-weight:500;
+  border:1px solid var(--border2);border-radius:var(--radius-xs);
+  padding:8px 16px;background:var(--surface);color:var(--text);
+  cursor:pointer;transition:background .15s,border-color .15s;
+}
+button:hover{background:var(--gray-bg);}
+.app{max-width:780px;margin:0 auto;padding:2rem 1.5rem;}
+.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;}
+.header-left h1{font-size:22px;font-weight:700;letter-spacing:-.02em;}
+.header-left p{font-size:13px;color:var(--text2);margin-top:2px;}
+.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue);display:flex;align-items:center;gap:6px;}
+.btn-primary:hover{background:#1d4ed8;border-color:#1d4ed8;}
+.btn-danger{color:var(--red);border-color:#fca5a5;}
+.btn-danger:hover{background:var(--red-bg);}
+.search-bar{display:flex;gap:10px;margin-bottom:1.25rem;flex-wrap:wrap;}
+.search-bar input{flex:1;min-width:200px;}
+.search-bar select{width:auto;min-width:130px;}
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;}
+.badge-active{background:#ecfdf5;color:#065f46;}
+.badge-wait{background:#fffbeb;color:#92400e;}
+.badge-sales{background:#f5f3ff;color:#5b21b6;}
+.badge-end{background:#f3f4f6;color:#374151;}
+.badge-new{background:#fef3c7;color:#92400e;}
+.badge-interview{background:#e0f2fe;color:#0369a1;}
+.badge-decided{background:#d1fae5;color:#065f46;}
+.avatar{width:48px;height:48px;border-radius:50%;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#1d4ed8;flex-shrink:0;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s;}
+.card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(37,99,235,.08);}
+.card-inner{display:flex;align-items:center;gap:12px;}
+.card-info{flex:1;min-width:0;}
+.card-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.card-name span{font-weight:700;font-size:15px;}
+.card-meta{font-size:12px;color:var(--text2);margin-top:3px;display:flex;gap:12px;flex-wrap:wrap;}
+.card-skills{margin-top:7px;}
+.chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;margin:2px;background:#f3f4f6;color:#374151;}
+.chip-blue{background:#eff6ff;color:#1d4ed8;}
+.empty{text-align:center;color:var(--text3);font-size:14px;padding:3rem 0;}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,20,40,.45);z-index:100;align-items:flex-start;justify-content:center;padding:2rem 1rem;overflow-y:auto;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:1.75rem;width:100%;max-width:540px;margin:auto;}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;}
+.modal-header h2{font-size:16px;font-weight:700;}
+.modal-close{border:none;background:none;cursor:pointer;font-size:22px;color:var(--text2);padding:2px;}
+.modal-close:hover{color:var(--text);background:none;}
+.sec-label{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);padding-bottom:6px;margin:18px 0 12px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
+.form-field{margin-bottom:12px;}
+.form-field label{font-size:12px;color:var(--text2);display:block;margin-bottom:4px;}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:1.25rem;}
+.tabs{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap;}
+.tab{font-size:13px;padding:6px 16px;border-radius:20px;border:1px solid var(--border2);background:transparent;cursor:pointer;color:var(--text2);}
+.tab.active{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;}
+.detail-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.detail-row:last-child{border-bottom:none;}
+.detail-label{color:var(--text2);width:88px;flex-shrink:0;}
+.text-box{background:var(--bg);border-radius:var(--radius-sm);padding:14px;font-size:13px;line-height:1.9;white-space:pre-wrap;margin-top:4px;border:1px solid var(--border);}
+.loading{display:flex;align-items:center;justify-content:center;gap:8px;padding:3rem 0;color:var(--text2);font-size:14px;}
+.saving-toast{position:fixed;bottom:1.5rem;right:1.5rem;background:#1a1a2e;color:#fff;padding:10px 18px;border-radius:var(--radius-xs);font-size:13px;z-index:200;opacity:0;transition:opacity .3s;}
+.saving-toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid #e8eaed;">
+    <div style="width:36px;height:36px;border-radius:8px;background:#1a2744;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;flex-shrink:0;">ES</div>
+    <div>
+      <p style="font-size:13px;font-weight:700;color:#1a2744;margin:0;">株式会社エマ・システム</p>
+      <p style="font-size:11px;color:#6b7280;margin:0;">emer-system.co.jp</p>
+    </div>
+    <div style="margin-left:auto;">
+      <button onclick="loadData()" style="font-size:12px;padding:6px 12px;display:flex;align-items:center;gap:4px;">
+        <i class="ti ti-refresh" style="font-size:14px;"></i> 更新
+      </button>
+    </div>
+  </div>
+  <div class="header">
+    <div class="header-left">
+      <h1>SES 人材台帳</h1>
+      <p id="cnt">読み込み中...</p>
+    </div>
+    <button class="btn-primary" onclick="showAdd()">
+      <i class="ti ti-plus"></i> 人材を登録
+    </button>
+  </div>
+  <div class="search-bar">
+    <input id="q" placeholder="名前・連絡先・スキルで検索..." oninput="render()">
+    <select id="sf" onchange="render()">
+      <option value="">すべて</option>
+      <option>待機中</option><option>採用前</option><option>面接日時調整中</option><option>営業中</option><option>参画中</option><option>参画決定</option><option>他決</option>
+    </select>
+  </div>
+  <div id="list"><div class="loading"><i class="ti ti-loader" style="font-size:18px;"></i> データを読み込み中...</div></div>
+</div>
+
+<!-- Form Modal -->
+<div class="modal-overlay" id="form-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="form-title">人材を登録</h2>
+      <button class="modal-close" onclick="closeForm()"><i class="ti ti-x"></i></button>
+    </div>
+    <p class="sec-label">基本情報</p>
+    <div class="form-grid">
+      <div class="form-field"><label>氏名</label><input id="fn" placeholder="例：山田 太郎"></div>
+      <div class="form-field"><label>稼働状況</label>
+        <select id="fst">
+          <option>待機中</option><option>採用前</option><option>面接日時調整中</option><option>営業中</option><option>参画中</option><option>参画決定</option><option>他決</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="form-field"><label>雇用形態</label>
+        <select id="femp">
+          <option value="">未選択</option><option>正社員</option><option>契約社員</option><option>個人事業主</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-field" id="decided-date-wrap" style="display:none;margin-bottom:12px;">
+      <label>参画決定日</label>
+      <input type="date" id="fdecided">
+    </div>
+    <p class="sec-label">連絡先</p>
+    <div class="form-grid">
+      <div class="form-field"><label>メールアドレス</label><input id="fem" placeholder="例：yamada@mail.com"></div>
+      <div class="form-field"><label>電話番号</label><input id="ftel" placeholder="例：090-0000-0000"></div>
+    </div>
+    <p class="sec-label">スキル・経験</p>
+    <div class="form-field"><label>スキル（読点「、」または「,」区切り）</label><input id="fsk" placeholder="例：Java、Python、AWS"></div>
+    <p class="sec-label">サマリー</p>
+    <div class="form-field"><label>配信用サマリー</label><textarea id="fsum" rows="4" placeholder="配信用サマリーをここに入力または貼り付け..."></textarea></div>
+    <p class="sec-label">経歴書</p>
+    <div class="form-field"><label>職務経歴・内容</label><textarea id="fresume" rows="5" placeholder="職務経歴書の内容または要約をここに貼り付け..."></textarea></div>
+    <p class="sec-label">備考</p>
+    <div class="form-field"><label>備考・メモ</label><textarea id="fnote" rows="3" placeholder="補足情報や社内メモなど..."></textarea></div>
+    <div class="form-actions">
+      <button onclick="closeForm()">キャンセル</button>
+      <button class="btn-primary" onclick="saveForm()" id="save-btn">登録する</button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="avatar" id="d-avatar"></div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:17px;font-weight:700;" id="d-name"></span>
+            <span class="badge" id="d-badge"></span>
+          </div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeDetail()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(0)">基本情報</button>
+      <button class="tab" onclick="switchTab(1)">サマリー</button>
+      <button class="tab" onclick="switchTab(2)">経歴書</button>
+    </div>
+    <div id="tp0" style="display:block;"></div>
+    <div id="tp1" style="display:none;"></div>
+    <div id="tp2" style="display:none;"></div>
+    <div class="form-actions" style="margin-top:1.25rem;">
+      <button class="btn-danger" id="d-del-btn"><i class="ti ti-trash"></i> 削除</button>
+      <button id="d-edit-btn"><i class="ti ti-edit"></i> 編集</button>
+    </div>
+  </div>
+</div>
+
+<div class="saving-toast" id="toast"></div>
+
+<script>
+const API = 'https://api.anthropic.com/v1/messages';
+const STORAGE_KEY = 'emer_ses_db';
+let DB = [];
+let editId = null;
+let detailId = null;
+
+function toast(msg, dur=2000){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),dur);
+}
+
+async function apiCall(prompt){
+  const res = await fetch(API,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:1000,
+      system:'You are a data storage assistant. Respond only with valid JSON, no markdown, no explanation.',
+      messages:[{role:'user',content:prompt}]
+    })
+  });
+  const d = await res.json();
+  return d.content[0].text;
+}
+
+async function loadData(){
+  document.getElementById('list').innerHTML='<div class="loading"><i class="ti ti-loader" style="font-size:18px;"></i> データを読み込み中...</div>';
+  try{
+    const res = await fetch(API,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:'You manage a shared key-value store. The key is "'+STORAGE_KEY+'". When asked to GET, respond with only the JSON array stored at that key, or [] if empty. When asked to SET with data, confirm with {"ok":true}. No markdown, no explanation.',
+        messages:[{role:'user',content:'GET '+STORAGE_KEY}]
+      })
+    });
+    const d = await res.json();
+    const text = d.content[0].text.trim();
+    try{ DB = JSON.parse(text); if(!Array.isArray(DB)) DB=[]; }catch(e){ DB=[]; }
+  }catch(e){ DB=[]; }
+  render();
+}
+
+async function persistData(){
+  toast('保存中...');
+  try{
+    await fetch(API,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:100,
+        system:'You manage a shared key-value store. Confirm saves with {"ok":true}.',
+        messages:[{role:'user',content:'SET '+STORAGE_KEY+' = '+JSON.stringify(DB)}]
+      })
+    });
+    toast('保存しました');
+  }catch(e){ toast('保存に失敗しました'); }
+}
+
+function initials(n){return n?n.replace(/\s/g,'').slice(0,2).toUpperCase():'?';}
+function badgeCls(s){
+  if(s==='参画中')return 'badge-active';
+  if(s==='待機中')return 'badge-wait';
+  if(s==='営業中')return 'badge-sales';
+  if(s==='採用前')return 'badge-new';
+  if(s==='面接日時調整中')return 'badge-interview';
+  if(s&&s.startsWith('参画決定'))return 'badge-decided';
+  return 'badge-end';
+}
+
+function render(){
+  const q=(document.getElementById('q').value||'').toLowerCase();
+  const sf=document.getElementById('sf').value;
+  const f=DB.filter(e=>{
+    const mq=!q||e.name.toLowerCase().includes(q)||(e.email||'').toLowerCase().includes(q)||(e.tel||'').includes(q)||(e.skills||[]).some(s=>s.toLowerCase().includes(q))||(e.summary||'').toLowerCase().includes(q);
+    return mq&&(!sf||e.status===sf);
+  });
+  document.getElementById('cnt').textContent=DB.length+'名登録（表示：'+f.length+'名）';
+  const el=document.getElementById('list');
+  if(!f.length){el.innerHTML='<p class="empty">該当する人材がいません</p>';return;}
+  el.innerHTML=f.map(e=>`
+    <div class="card" onclick="showDetail('${e.id}')">
+      <div class="card-inner">
+        <div class="avatar">${initials(e.name)}</div>
+        <div class="card-info">
+          <div class="card-name">
+            <span>${e.name}</span>
+            <span class="badge ${badgeCls(e.status)}">${e.status}</span>
+            ${e.emp?`<span style="font-size:11px;color:#6b7280;">${e.emp}</span>`:''}
+          </div>
+          <div class="card-meta">
+            ${e.email?`<span><i class="ti ti-mail" style="font-size:13px;vertical-align:-1px;"></i> ${e.email}</span>`:''}
+            ${e.tel?`<span><i class="ti ti-phone" style="font-size:13px;vertical-align:-1px;"></i> ${e.tel}</span>`:''}
+          </div>
+          ${(e.skills&&e.skills.length)?`<div class="card-skills">${e.skills.map(s=>`<span class="chip">${s}</span>`).join('')}</div>`:''}
+        </div>
+        <i class="ti ti-chevron-right" style="color:#d1d5db;font-size:18px;flex-shrink:0;"></i>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleDecidedDate(){
+  const v=document.getElementById('fst').value;
+  document.getElementById('decided-date-wrap').style.display=v==='参画決定'?'block':'none';
+}
+
+function showAdd(){
+  editId=null;
+  document.getElementById('form-title').textContent='人材を登録';
+  document.getElementById('save-btn').textContent='登録する';
+  ['fn','fem','ftel','fsk'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('fst').value='待機中';
+  document.getElementById('femp').value='';
+  document.getElementById('fdecided').value='';
+  document.getElementById('fsum').value='';
+  document.getElementById('fresume').value='';
+  document.getElementById('fnote').value='';
+  document.getElementById('decided-date-wrap').style.display='none';
+  document.getElementById('fst').onchange=toggleDecidedDate;
+  document.getElementById('form-modal').classList.add('open');
+}
+
+function showEdit(id){
+  const e=DB.find(x=>x.id===id);if(!e)return;
+  editId=id;
+  document.getElementById('form-title').textContent='プロフィールを編集';
+  document.getElementById('save-btn').textContent='更新する';
+  document.getElementById('fn').value=e.name;
+  const isDecided=e.status&&e.status.startsWith('参画決定');
+  document.getElementById('fst').value=isDecided?'参画決定':e.status;
+  document.getElementById('femp').value=e.emp||'';
+  document.getElementById('fdecided').value=e.decidedDate||'';
+  document.getElementById('decided-date-wrap').style.display=isDecided?'block':'none';
+  document.getElementById('fst').onchange=toggleDecidedDate;
+  document.getElementById('fem').value=e.email||'';
+  document.getElementById('ftel').value=e.tel||'';
+  document.getElementById('fsk').value=(e.skills||[]).join('、');
+  document.getElementById('fsum').value=e.summary||'';
+  document.getElementById('fresume').value=e.resume||'';
+  document.getElementById('fnote').value=e.note||'';
+  document.getElementById('form-modal').classList.add('open');
+}
+
+function closeForm(){document.getElementById('form-modal').classList.remove('open');}
+
+async function saveForm(){
+  const name=document.getElementById('fn').value.trim();
+  if(!name){alert('氏名を入力してください');return;}
+  const skills=document.getElementById('fsk').value.split(/[、,，\s]+/).map(s=>s.trim()).filter(Boolean);
+  let status=document.getElementById('fst').value;
+  let decidedDate='';
+  if(status==='参画決定'){
+    decidedDate=document.getElementById('fdecided').value;
+    if(decidedDate) status='参画決定（'+decidedDate+'）';
+  }
+  const obj={
+    id:editId||Date.now().toString(),
+    name,status,decidedDate,
+    emp:document.getElementById('femp').value,
+    email:document.getElementById('fem').value.trim(),
+    tel:document.getElementById('ftel').value.trim(),
+    skills,
+    summary:document.getElementById('fsum').value.trim(),
+    resume:document.getElementById('fresume').value.trim(),
+    note:document.getElementById('fnote').value.trim(),
+  };
+  if(editId){DB=DB.map(e=>e.id===editId?obj:e);}else{DB.push(obj);}
+  closeForm();render();
+  await persistData();
+}
+
+function showDetail(id){
+  const e=DB.find(x=>x.id===id);if(!e)return;
+  detailId=id;
+  document.getElementById('d-avatar').textContent=initials(e.name);
+  document.getElementById('d-name').textContent=e.name;
+  const b=document.getElementById('d-badge');
+  b.textContent=e.status;b.className='badge '+badgeCls(e.status);
+  const rows=[
+    ['雇用形態',e.emp||''],
+    ['メール',e.email?`<span style="color:#2563eb;">${e.email}</span>`:''],
+    ['電話',e.tel||''],
+    ['スキル',(e.skills&&e.skills.length)?e.skills.map(s=>`<span class="chip chip-blue">${s}</span>`).join(''):''],
+    ['備考',e.note||''],
+  ].filter(r=>r[1]);
+  document.getElementById('tp0').innerHTML=rows.length
+    ?rows.map(r=>`<div class="detail-row"><span class="detail-label">${r[0]}</span><span style="flex:1;">${r[1]}</span></div>`).join('')
+    :'<p style="color:#9ca3af;font-size:13px;padding:1rem 0;">情報が登録されていません</p>';
+  document.getElementById('tp1').innerHTML=e.summary
+    ?`<div class="text-box">${e.summary}</div>`
+    :'<p style="color:#9ca3af;font-size:13px;padding:1rem 0;">サマリーが登録されていません</p>';
+  document.getElementById('tp2').innerHTML=e.resume
+    ?`<div class="text-box">${e.resume}</div>`
+    :'<p style="color:#9ca3af;font-size:13px;padding:1rem 0;">経歴書が登録されていません</p>';
+  switchTab(0);
+  document.getElementById('d-del-btn').onclick=()=>delEng(id);
+  document.getElementById('d-edit-btn').onclick=()=>{closeDetail();showEdit(id);};
+  document.getElementById('detail-modal').classList.add('open');
+}
+
+function closeDetail(){document.getElementById('detail-modal').classList.remove('open');}
+
+function switchTab(n){
+  [0,1,2].forEach(i=>{
+    document.getElementById('tp'+i).style.display=i===n?'block':'none';
+    document.querySelectorAll('.tab')[i].className='tab'+(i===n?' active':'');
+  });
+}
+
+async function delEng(id){
+  if(!confirm('削除しますか？'))return;
+  DB=DB.filter(e=>e.id!==id);
+  closeDetail();render();
+  await persistData();
+}
+
+loadData();
+</script>
+</body>
+</html>
